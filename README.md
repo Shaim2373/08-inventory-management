@@ -51,7 +51,7 @@ npm start
 Inventory records are stored in `data/app.sqlite`; account hashes are stored in `data/users.json`. Keep the data directory private and backed up.
 
 ## Scope
-This is a portfolio MVP, not a production inventory SaaS. Add deployment-specific HTTPS, backups, rate limiting and operational monitoring before public production use.
+Authenticated accounts currently share the same application workspace; per-user tenant/record ownership isolation is not implemented. This is a portfolio MVP, not a production inventory SaaS. Add deployment-specific HTTPS, backups, rate limiting and operational monitoring before public production use.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
