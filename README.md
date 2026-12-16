@@ -1,17 +1,14 @@
-# Stockroom — Inventory Management
+# Stockroom — Inventory CRUD
 
-A responsive full-stack inventory management portfolio application.
+A responsive inventory management portfolio MVP with a Node.js API and SQLite persistence.
 
-## Features
-- Inventory list with search/filter
-- Create, edit and delete inventory records
+## Implemented
+- Create, edit, delete and search inventory records
 - SKU, item name and quantity fields
 - Backend API persistence using SQLite
-- Register/login interface with bearer-token storage
+- Register/login interface and bearer-token storage
 - Optional API authentication enforcement
-- Responsive layout and accessible status feedback
-
-The browser UI calls the Node.js API; it does not rely on localStorage for inventory records. The browser stores only the optional session token.
+- Responsive interface and safe text rendering
 
 ## Run locally
 Requirements: Node.js 20+ and npm.
@@ -33,8 +30,8 @@ Open http://localhost:3000.
 - `DELETE /api/items/:id`
 - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
 
-## Authentication and storage
-Authentication is optional by default. To require a valid bearer token for inventory API routes, set `AUTH_REQUIRED=true` and provide a random `SESSION_SECRET` of at least 32 characters.
+## Authentication and data
+Authentication is optional by default. Set `AUTH_REQUIRED=true` and a random `SESSION_SECRET` of at least 32 characters to protect inventory API routes. Records are stored in `data/app.sqlite`; password hashes are stored in `data/users.json`.
 
 Bash:
 ```bash
@@ -48,10 +45,8 @@ $env:SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars"
 npm start
 ```
 
-Inventory records are stored in `data/app.sqlite`; account hashes are stored in `data/users.json`. Keep the data directory private and backed up.
-
-## Scope
-Authenticated accounts currently share the same application workspace; per-user tenant/record ownership isolation is not implemented. This is a portfolio MVP, not a production inventory SaaS. Add deployment-specific HTTPS, backups, rate limiting and operational monitoring before public production use.
+## Not included yet
+Stock movement history, supplier/purchase workflows, low-stock notifications, barcode scanning and per-user inventory isolation. This is not a production inventory SaaS.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
