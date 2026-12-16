@@ -46,7 +46,7 @@ npm start
 ```
 
 ## Not included yet
-Stock movement history, supplier/purchase workflows, low-stock notifications, barcode scanning and per-user inventory isolation. This is not a production inventory SaaS.
+All authenticated users currently share the same dataset; per-user record ownership/isolation is not implemented. Stock movement history, supplier/purchase workflows, low-stock notifications, barcode scanning and per-user inventory isolation. This is not a production inventory SaaS.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
