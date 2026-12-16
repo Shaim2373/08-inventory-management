@@ -1,27 +1,19 @@
 # Stockroom — Inventory Management
 
-Responsive inventory dashboard with a browser-local UI and a separately testable Node.js API.
+A responsive full-stack inventory management portfolio application.
 
-## Browser UI
-- Create and remove inventory records
-- Search/filter inventory
-- Local sample data and localStorage persistence
-- Responsive layout and accessible labels
+## Features
+- Inventory list with search/filter
+- Create, edit and delete inventory records
+- SKU, item name and quantity fields
+- Backend API persistence using SQLite
+- Register/login interface with bearer-token storage
+- Optional API authentication enforcement
+- Responsive layout and accessible status feedback
 
-The browser UI currently stores data in localStorage; it is **not yet wired to the REST API**.
+The browser UI calls the Node.js API; it does not rely on localStorage for inventory records. The browser stores only the optional session token.
 
-## REST API
-The Node.js API provides CRUD, search, validation, SQLite persistence, health checks, and optional bearer-token authentication.
-
-- `GET /api/health`
-- `GET /api/items?q=SKU`
-- `GET /api/items/:id`
-- `POST /api/items` — `{"sku":"SKU-2","name":"Keyboard","quantity":10}`
-- `PATCH /api/items/:id`
-- `DELETE /api/items/:id`
-- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
-
-## Run and test
+## Run locally
 Requirements: Node.js 20+ and npm.
 
 ```bash
@@ -30,9 +22,19 @@ npm test
 npm start
 ```
 
-Open http://localhost:3000. The API is available under `/api`.
+Open http://localhost:3000.
 
-To require authentication for inventory API routes, set a random `SESSION_SECRET` of at least 32 characters and enable `AUTH_REQUIRED=true` before starting the server.
+## API
+- `GET /api/health`
+- `GET /api/items?q=SKU`
+- `GET /api/items/:id`
+- `POST /api/items` — `{"sku":"SKU-2","name":"Keyboard","quantity":10}`
+- `PATCH /api/items/:id`
+- `DELETE /api/items/:id`
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+
+## Authentication and storage
+Authentication is optional by default. To require a valid bearer token for inventory API routes, set `AUTH_REQUIRED=true` and provide a random `SESSION_SECRET` of at least 32 characters.
 
 Bash:
 ```bash
@@ -46,10 +48,10 @@ $env:SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars"
 npm start
 ```
 
-User credentials are stored in `data/users.json`; inventory records use SQLite in `data/app.sqlite`. Keep `data/` private and backed up.
+Inventory records are stored in `data/app.sqlite`; account hashes are stored in `data/users.json`. Keep the data directory private and backed up.
 
-## Limitations
-The browser UI and API are separate at this version. Authentication is optional unless enabled with the environment variables above. This is a portfolio MVP, not a production inventory SaaS.
+## Scope
+This is a portfolio MVP, not a production inventory SaaS. Add deployment-specific HTTPS, backups, rate limiting and operational monitoring before public production use.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
